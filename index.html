@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการใช้งาน AI - ICP LADDA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="nav-logo">
+                <span class="brand-text">ICP LADDA AI Guide</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login-guide.html" class="nav-link">การเข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings-guide.html" class="nav-link">การตั้งค่า</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai-models-guide.html" class="nav-link">เลือก AI Models</a>
+                </li>
+                <li class="nav-item">
+                    <a href="features-guide.html" class="nav-link">ฟีเจอร์</a>
+                </li>
+                <li class="nav-item">
+                    <a href="prompt-examples.html" class="nav-link">ตัวอย่าง Prompt</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="highlight">คู่มือการใช้งาน AI</span><br>
+                            สำหรับลูกค้า ICP LADDA
+                        </h1>
+                        <p class="hero-description">
+                            เรียนรู้การใช้งาน AI หลากหลายรูปแบบ รวมถึง ChatGPT, Claude, Gemini, Perplexity และ AI อื่นๆ อย่างมืออาชีพ
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="login-guide.html" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                เริ่มต้นใช้งาน
+                            </a>
+                            <a href="prompt-examples.html" class="btn btn-secondary">
+                                <i class="fas fa-lightbulb"></i>
+                                ตัวอย่าง Prompt
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="image-placeholder" id="hero-ai-interface">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/2ff604292331fa0e0acad5af11cb0b02" 
+                                 alt="AI Interface - GPT-4.1" 
+                                 style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--border-radius);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Overview -->
+        <section class="features-overview">
+            <div class="container">
+                <h2 class="section-title">AI ที่คุณสามารถใช้งานได้</h2>
+                <div class="ai-grid">
+                    <div class="ai-card">
+                        <div class="ai-icon chatgpt">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>ChatGPT</h3>
+                        <p>ตัวช่วยสนทนาหรือจัดการเรื่องคำถามและช่วยงานเขียนได้อย่างมืออาชีพ</p>
+                    </div>
+                    <div class="ai-card">
+                        <div class="ai-icon claude">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Claude</h3>
+                        <p>AI ที่เชี่ยวชาญด้านการวิเคราะห์และการให้คำแนะนำที่มีประสิทธิผล</p>
+                    </div>
+                    <div class="ai-card">
+                        <div class="ai-icon perplexity">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Perplexity</h3>
+                        <p>เครื่องมือค้นหาที่ขับเคลื่อนด้วย AI พร้อมข้อมูลอ้างอิง</p>
+                    </div>
+                    <div class="ai-card">
+                        <div class="ai-icon gemini">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Gemini</h3>
+                        <p>AI ของ Google ที่สามารถประมวลผลข้อมูลหลากหลายรูปแบบได้</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Guide -->
+        <section class="quick-start">
+            <div class="container">
+                <h2 class="section-title">เริ่มต้นใช้งานใน 4 ขั้นตอน</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>เข้าสู่ระบบ</h3>
+                            <p>ล็อกอินเข้าสู่ระบบด้วยบัญชีที่ได้รับจาก ICP LADDA</p>
+                            <div class="image-placeholder image-placeholder-guide" id="step-1-login">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <p>ภาพหน้า Login</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>เลือก AI Model</h3>
+                            <p>เลือก AI ที่เหมาะสมกับงานของคุณจากหลากหลายตัวเลือก</p>
+                            <div class="image-placeholder image-placeholder-guide" id="step-2-ai-model">
+                                <i class="fas fa-cog"></i>
+                                <p>ภาพการเลือก AI Model</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>สร้าง Prompt</h3>
+                            <p>ใช้เทคนิค Role-Task-Context เพื่อได้ผลลัพธ์ที่ดีที่สุด</p>
+                            <div class="image-placeholder image-placeholder-guide" id="step-3-prompt">
+                                <i class="fas fa-edit"></i>
+                                <p>ภาพตัวอย่าง Prompt Editor</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>รับผลลัพธ์</h3>
+                            <p>ได้รับคำตอบที่มีคุณภาพและนำไปใช้งานได้ทันที</p>
+                            <div class="image-placeholder image-placeholder-guide" id="step-4-result">
+                                <i class="fas fa-check-circle"></i>
+                                <p>ภาพผลลัพธ์การตอบ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RTC Framework Preview -->
+        <section class="rtc-preview">
+            <div class="container">
+                <div class="rtc-content">
+                    <div class="rtc-text">
+                        <h2 class="section-title">เทคนิค Role-Task-Context (RTC)</h2>
+                        <p class="rtc-description">
+                            เรียนรู้วิธีการเขียน Prompt ที่มีประสิทธิภาพด้วยกรอบการคิดแบบ RTC 
+                            ที่จะช่วยให้คุณได้ผลลัพธ์จาก AI ที่ตรงใจและใช้งานได้จริง
+                        </p>
+                        <div class="rtc-framework">
+                            <div class="rtc-item">
+                                <div class="rtc-icon role">R</div>
+                                <div>
+                                    <h4>Role (บทบาท)</h4>
+                                    <p>กำหนดว่าต้องการให้ AI ทำหน้าที่เป็นใคร</p>
+                                    <div class="rtc-example">ตัวอย่าง: <strong>หมอ</strong></div>
+                                </div>
+                            </div>
+                            <div class="rtc-item">
+                                <div class="rtc-icon task">T</div>
+                                <div>
+                                    <h4>Task (งาน)</h4>
+                                    <p>บอกงานที่ต้องการให้ทำอย่างชัดเจน</p>
+                                    <div class="rtc-example">ตัวอย่าง: <strong>สอนเรื่องการพักผ่อน</strong></div>
+                                </div>
+                            </div>
+                            <div class="rtc-item">
+                                <div class="rtc-icon context">C</div>
+                                <div>
+                                    <h4>Context (บริบท)</h4>
+                                    <p>ให้ข้อมูลเพิ่มเติมที่จำเป็น</p>
+                                    <div class="rtc-example">ตัวอย่าง: <strong>กี่โมง</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="rtc-result">
+                            <h4><i class="fas fa-arrow-right"></i> Prompt ที่สร้างขึ้น:</h4>
+                            <div class="prompt-box">
+                                <strong>"หมอ สอนเรื่องการพักผ่อน กี่โมง"</strong>
+                            </div>
+                        </div>
+                        
+                        <a href="prompt-examples.html" class="btn btn-primary">
+                            ดูตัวอย่าง Prompt เพิ่มเติม
+                        </a>
+                    </div>
+                    <div class="rtc-image">
+                        <div class="image-placeholder-guide large" id="rtc-framework-diagram">
+                            <i class="fas fa-diagram-project"></i>
+                            <p><strong>ควรใส่รูป:</strong> RTC Framework Diagram</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="container">
+                <h2 class="section-title">เพิ่มภาพประกอบในคู่มือ</h2>
+                <div class="admin-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <span><strong>สำหรับผู้ดูแลระบบ:</strong> อัปโหลดภาพหน้าจอเพื่อเพิ่มเติมในคู่มือนี้ (ต้องเข้าสู่ระบบผู้ดูแลก่อน)</span>
+                </div>
+                <div class="upload-container">
+                    <div class="upload-zone" id="upload-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</h3>
+                        <p>รองรับไฟล์: JPG, PNG, GIF (ขนาดไม่เกิน 5MB)</p>
+                        <input type="file" id="file-input" accept="image/*" multiple style="display: none;">
+                    </div>
+                    
+                    <div class="upload-actions">
+                        <button class="btn btn-secondary" id="view-all-images" onclick="showAllUploadedImages()">
+                            <i class="fas fa-images"></i>
+                            ดูรูปที่อัปโหลดแล้ว
+                        </button>
+                        <button class="btn btn-secondary" id="clear-all-images" onclick="clearAllImages()">
+                            <i class="fas fa-trash-alt"></i>
+                            ลบรูปทั้งหมด
+                        </button>
+                    </div>
+                    
+                    <div class="uploaded-images" id="uploaded-images">
+                        <!-- Uploaded images will appear here -->
+                    </div>
+                    
+                    <div class="placeholder-images-gallery" id="placeholder-gallery">
+                        <h4 style="color: var(--gray-600); margin-bottom: 1rem;">
+                            <i class="fas fa-map-marked-alt"></i>
+                            รูปที่ใช้ในคู่มือ
+                        </h4>
+                        <div class="placeholder-images-grid" id="placeholder-images-grid">
+                            <!-- Placeholder images will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="footer-logo">
+                        <span>ICP LADDA</span>
+                    </div>
+                    <p>100 ปี แห่งการนำเสนอเทคโนโลยี AI ที่ล้ำสมัย</p>
+                </div>
+                <div class="footer-right">
+                    <p>&copy; 2024 ICP LADDA. สงวนลิขสิทธิ์.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Scripts - Load in order (supabase-client.js loads the Supabase library itself) -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Load integration last after everything else is ready -->
+    <script src="js/supabase-integration.js"></script>
+</body>
+</html>

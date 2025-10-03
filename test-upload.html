@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทดสอบการอัพโหลดรูป - ไม่ต้อง Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guide-pages.css">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .test-title {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 2rem;
+        }
+        .status-box {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        .success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+        .image-placeholder-guide {
+            border: 2px dashed #ccc;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+        .image-placeholder-guide:hover {
+            border-color: #667eea;
+            background: #f5f5f5;
+        }
+        .test-info {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">
+            <i class="fas fa-vial"></i> ทดสอบการอัพโหลดรูปภาพ
+        </h1>
+        
+        <div class="status-box">
+            <strong><i class="fas fa-info-circle"></i> สถานะ:</strong>
+            <span id="status">กำลังโหลดระบบ...</span>
+        </div>
+
+        <div class="test-info">
+            <h3><i class="fas fa-lightbulb"></i> วิธีทดสอบ:</h3>
+            <ol>
+                <li>คลิกที่กล่องด้านล่าง</li>
+                <li>เลือกรูปภาพจากเครื่องของคุณ</li>
+                <li>ระบบจะอัพโหลดโดยไม่ต้องเข้าสู่ระบบ admin</li>
+            </ol>
+        </div>
+
+        <h3 style="margin-top: 2rem;">
+            <i class="fas fa-image"></i> คลิกเพื่ออัพโหลดรูป (ไม่ต้อง Admin)
+        </h3>
+
+        <div class="image-placeholder-guide" id="test-placeholder-1">
+            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #667eea;"></i>
+            <p><strong>Placeholder 1:</strong> คลิกที่นี่เพื่ออัพโหลดรูป</p>
+        </div>
+
+        <div class="image-placeholder-guide" id="test-placeholder-2">
+            <i class="fas fa-image" style="font-size: 3rem; color: #764ba2;"></i>
+            <p><strong>Placeholder 2:</strong> คลิกที่นี่เพื่ออัพโหลดรูป</p>
+        </div>
+
+        <div class="image-placeholder-guide" id="test-placeholder-3">
+            <i class="fas fa-camera" style="font-size: 3rem; color: #f093fb;"></i>
+            <p><strong>Placeholder 3:</strong> คลิกที่นี่เพื่ออัพโหลดรูป</p>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="login-guide.html" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> กลับไปหน้า Login Guide
+            </a>
+        </div>
+    </div>
+
+    <!-- Application Scripts (supabase-client.js loads the Supabase library itself) -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/supabase-integration.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Update status when ready
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const statusEl = document.getElementById('status');
+                if (window.supabaseClient) {
+                    statusEl.innerHTML = '<span style="color: green;"><i class="fas fa-check-circle"></i> ระบบพร้อมใช้งาน - สามารถอัพโหลดได้โดยไม่ต้อง Admin!</span>';
+                    statusEl.parentElement.classList.add('success');
+                } else {
+                    statusEl.innerHTML = '<span style="color: orange;"><i class="fas fa-exclamation-triangle"></i> ใช้งานแบบ localStorage (ไม่มี Supabase)</span>';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

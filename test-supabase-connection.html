@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทดสอบการเชื่อมต่อ Supabase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .test-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .test-section h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .status.loading {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-box {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .info-box code {
+            background: #f1f3f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #e83e8c;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .test-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-database"></i> ทดสอบการเชื่อมต่อ Supabase</h1>
+
+        <!-- Connection Status -->
+        <div class="test-section">
+            <h3><i class="fas fa-plug"></i> สถานะการเชื่อมต่อ</h3>
+            <div id="connection-status" class="status loading">
+                <div class="spinner"></div>
+                <span>กำลังตรวจสอบ...</span>
+            </div>
+            <div class="info-box">
+                <strong>Supabase URL:</strong> <code>https://zvaeftfwiewfsyusjqnp.supabase.co</code><br>
+                <strong>Region:</strong> <code>ap-southeast-1</code>
+            </div>
+        </div>
+
+        <!-- Health Check -->
+        <div class="test-section">
+            <h3><i class="fas fa-heartbeat"></i> Health Check</h3>
+            <div id="health-status" class="status loading">
+                <div class="spinner"></div>
+                <span>กำลังตรวจสอบ...</span>
+            </div>
+        </div>
+
+        <!-- Database Test -->
+        <div class="test-section">
+            <h3><i class="fas fa-table"></i> ทดสอบฐานข้อมูล</h3>
+            <div id="database-status" class="status loading">
+                <div class="spinner"></div>
+                <span>รอการทดสอบ...</span>
+            </div>
+            <div class="test-buttons">
+                <button class="btn" onclick="testDatabase()" id="test-db-btn">
+                    <i class="fas fa-play"></i> ทดสอบอ่านข้อมูล
+                </button>
+            </div>
+        </div>
+
+        <!-- Storage Test -->
+        <div class="test-section">
+            <h3><i class="fas fa-cloud-upload-alt"></i> ทดสอบ Storage</h3>
+            <div id="storage-status" class="status loading">
+                <div class="spinner"></div>
+                <span>รอการทดสอบ...</span>
+            </div>
+            <div class="test-buttons">
+                <button class="btn" onclick="testStorage()" id="test-storage-btn">
+                    <i class="fas fa-play"></i> ทดสอบอัปโหลดรูป
+                </button>
+            </div>
+            <input type="file" id="test-file" accept="image/*" style="display: none;">
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="index.html" class="btn">
+                <i class="fas fa-arrow-left"></i> กลับหน้าแรก
+            </a>
+        </div>
+    </div>
+
+    <!-- Application Scripts (supabase-client.js loads the Supabase library itself) -->
+    <script src="js/supabase-client.js"></script>
+
+    <script>
+        // Wait for Supabase to initialize
+        let checkAttempts = 0;
+        let checkInterval = setInterval(() => {
+            checkAttempts++;
+            console.log('Checking for supabaseClient...', checkAttempts);
+
+            if (window.supabaseClient && window.supabaseClient.client) {
+                clearInterval(checkInterval);
+                console.log('✅ supabaseClient found!');
+                // Wait a bit more to ensure everything is ready
+                setTimeout(runTests, 500);
+            } else if (checkAttempts > 50) {
+                clearInterval(checkInterval);
+                updateStatus('connection-status', 'error', 'Timeout: ไม่สามารถโหลด Supabase Client ได้');
+                updateStatus('health-status', 'error', 'ไม่สามารถทดสอบได้');
+            }
+        }, 200);
+
+        async function runTests() {
+            console.log('Running tests...');
+
+            // Test 1: Connection Status
+            updateStatus('connection-status', 'loading', 'กำลังตรวจสอบการเชื่อมต่อ...');
+
+            if (window.supabaseClient && window.supabaseClient.client) {
+                console.log('✅ Supabase client exists');
+                updateStatus('connection-status', 'success', 'เชื่อมต่อสำเร็จ! Supabase Client พร้อมใช้งาน');
+            } else {
+                console.error('❌ Supabase client not found');
+                updateStatus('connection-status', 'error', 'ไม่สามารถเชื่อมต่อได้');
+                return;
+            }
+
+            // Test 2: Health Check
+            updateStatus('health-status', 'loading', 'กำลังทดสอบ Health Check...');
+
+            try {
+                console.log('Running health check...');
+                const health = await window.supabaseClient.healthCheck();
+                console.log('Health check result:', health);
+
+                if (health.success) {
+                    updateStatus('health-status', 'success', 'Health Check ผ่าน! ฐานข้อมูลทำงานปกติ');
+                } else {
+                    updateStatus('health-status', 'error', 'Health Check ล้มเหลว: ' + health.error);
+                }
+            } catch (error) {
+                console.error('Health check error:', error);
+                updateStatus('health-status', 'error', 'เกิดข้อผิดพลาด: ' + error.message);
+            }
+
+            // Enable test buttons
+            document.getElementById('test-db-btn').disabled = false;
+            document.getElementById('test-storage-btn').disabled = false;
+
+            updateStatus('database-status', 'loading', 'พร้อมทดสอบ - คลิกปุ่มด้านล่าง');
+            updateStatus('storage-status', 'loading', 'พร้อมทดสอบ - คลิกปุ่มด้านล่าง');
+        }
+
+        async function testDatabase() {
+            updateStatus('database-status', 'loading', 'กำลังทดสอบการอ่านข้อมูล...');
+
+            try {
+                console.log('Testing database...');
+                console.log('supabaseClient:', window.supabaseClient);
+
+                if (!window.supabaseClient || !window.supabaseClient.getImages) {
+                    throw new Error('supabaseClient.getImages ไม่พร้อมใช้งาน');
+                }
+
+                const result = await window.supabaseClient.getImages();
+                console.log('Database test result:', result);
+
+                if (result.success) {
+                    updateStatus('database-status', 'success',
+                        `ทดสอบสำเร็จ! พบรูปภาพ ${result.data.length} รูป`);
+                } else {
+                    updateStatus('database-status', 'error',
+                        'ทดสอบล้มเหลว: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Database test error:', error);
+                updateStatus('database-status', 'error',
+                    'เกิดข้อผิดพลาด: ' + error.message);
+            }
+        }
+
+        async function testStorage() {
+            const fileInput = document.getElementById('test-file');
+
+            fileInput.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                updateStatus('storage-status', 'loading', 'กำลังอัปโหลดรูปภาพ...');
+
+                try {
+                    console.log('Testing storage upload...');
+                    console.log('File:', file);
+
+                    if (!window.supabaseClient || !window.supabaseClient.uploadImage) {
+                        throw new Error('supabaseClient.uploadImage ไม่พร้อมใช้งาน');
+                    }
+
+                    const result = await window.supabaseClient.uploadImage(file, {
+                        page_url: 'test-page',
+                        alt_text: 'Test Image'
+                    });
+
+                    console.log('Storage test result:', result);
+
+                    if (result.success) {
+                        updateStatus('storage-status', 'success',
+                            'อัปโหลดสำเร็จ! URL: ' + result.data.storage_url);
+                    } else {
+                        updateStatus('storage-status', 'error',
+                            'อัปโหลดล้มเหลว: ' + result.error);
+                    }
+                } catch (error) {
+                    console.error('Storage test error:', error);
+                    updateStatus('storage-status', 'error',
+                        'เกิดข้อผิดพลาด: ' + error.message);
+                }
+            };
+
+            fileInput.click();
+        }
+
+        function updateStatus(elementId, type, message) {
+            const element = document.getElementById(elementId);
+            element.className = 'status ' + type;
+
+            let icon = '';
+            if (type === 'loading') {
+                icon = '<div class="spinner"></div>';
+            } else if (type === 'success') {
+                icon = '<i class="fas fa-check-circle"></i>';
+            } else if (type === 'error') {
+                icon = '<i class="fas fa-times-circle"></i>';
+            }
+
+            element.innerHTML = icon + '<span>' + message + '</span>';
+        }
+    </script>
+</body>
+
+</html>

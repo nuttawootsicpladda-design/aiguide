@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การเลือกและตั้งค่า AI Models - ICP LADDA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ai-models.css">
+    <link rel="stylesheet" href="css/admin-auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="nav-logo">
+                <span class="brand-text">ICP LADDA AI Guide</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login-guide.html" class="nav-link">การเข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings-guide.html" class="nav-link">การตั้งค่า</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai-models-guide.html" class="nav-link active">เลือก AI Models</a>
+                </li>
+                <li class="nav-item">
+                    <a href="features-guide.html" class="nav-link">ฟีเจอร์</a>
+                </li>
+                <li class="nav-item">
+                    <a href="prompt-examples.html" class="nav-link">ตัวอย่าง Prompt</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-models">
+            <div class="container">
+                <div class="hero-models-content">
+                    <div class="hero-models-text">
+                        <h1 class="hero-models-title">
+                            <i class="fas fa-robot"></i>
+                            การเลือกและตั้งค่า <span class="highlight">AI Models</span>
+                        </h1>
+                        <p class="hero-models-description">
+                            เว็บไซต์รองรับ AI หลากหลายรูปแบบ เลือกได้ตามความเหมาะสมของงาน เพื่อประสิทธิภาพสูงสุด
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">4+</div>
+                                <div class="stat-label">AI Models</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">10+</div>
+                                <div class="stat-label">Versions</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-label">Thai Support</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-models-image">
+                        <div class="floating-cards">
+                            <div class="floating-card chatgpt">
+                                <i class="fas fa-comments"></i>
+                                <span>ChatGPT</span>
+                            </div>
+                            <div class="floating-card claude">
+                                <i class="fas fa-brain"></i>
+                                <span>Claude</span>
+                            </div>
+                            <div class="floating-card gemini">
+                                <i class="fas fa-gem"></i>
+                                <span>Gemini</span>
+                            </div>
+                            <div class="floating-card perplexity">
+                                <i class="fas fa-search"></i>
+                                <span>Perplexity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Models Overview -->
+        <section class="models-overview">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-microchip section-icon"></i>
+                    AI Models ที่รองรับ
+                </h2>
+                
+                <!-- ChatGPT -->
+                <div class="model-section" id="chatgpt">
+                    <div class="model-header">
+                        <div class="model-icon chatgpt">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="model-info">
+                            <h3>ChatGPT</h3>
+                            <div class="model-versions">
+                                <span class="version-badge">GPT-4</span>
+                                <span class="version-badge">GPT-3.5 Turbo</span>
+                            </div>
+                            <p class="model-description">เหมาะสำหรับการสนทนา เขียนเนื้อหา และการช่วยเหลือทั่วไป</p>
+                        </div>
+                    </div>
+                    
+                    <div class="model-details">
+                        <div class="model-specs">
+                            <div class="spec-group">
+                                <h4><i class="fas fa-bolt"></i> คุณสมบัติเด่น</h4>
+                                <ul class="spec-list">
+                                    <li><i class="fas fa-tachometer-alt"></i> ความเร็ว: เร็ว</li>
+                                    <li><i class="fas fa-bullseye"></i> ความแม่นยำ: สูง</li>
+                                    <li><i class="fas fa-language"></i> ภาษาไทย: ดี</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="spec-group">
+                                <h4><i class="fas fa-cogs"></i> เหมาะสำหรับ:</h4>
+                                <ul class="use-cases">
+                                    <li><i class="fas fa-pen"></i> เขียนบทความ</li>
+                                    <li><i class="fas fa-language"></i> แปลภาษา</li>
+                                    <li><i class="fas fa-question-circle"></i> ตอบคำถาม</li>
+                                    <li><i class="fas fa-compress-alt"></i> สรุปเนื้อหา</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="model-demo">
+                            <div class="demo-preview">
+                                <div class="image-placeholder-guide">
+                                    <i class="fas fa-desktop"></i>
+                                    <p><strong>ควรใส่รูป:</strong> ChatGPT Interface Demo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Claude -->
+                <div class="model-section" id="claude">
+                    <div class="model-header">
+                        <div class="model-icon claude">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="model-info">
+                            <h3>Claude</h3>
+                            <div class="model-versions">
+                                <span class="version-badge">Claude-3</span>
+                                <span class="version-badge">Claude-2</span>
+                            </div>
+                            <p class="model-description">เชี่ยวชาญด้านการวิเคราะห์และการให้คำแนะนำที่มีเหตุผล</p>
+                        </div>
+                    </div>
+                    
+                    <div class="model-details">
+                        <div class="model-specs">
+                            <div class="spec-group">
+                                <h4><i class="fas fa-star"></i> คุณสมบัติเด่น</h4>
+                                <ul class="spec-list">
+                                    <li><i class="fas fa-rocket"></i> ความเร็ว: ปานกลาง</li>
+                                    <li><i class="fas fa-shield-alt"></i> การวิเคราะห์: ยอดเยียม</li>
+                                    <li><i class="fas fa-heart"></i> ความปลอดภัย: สูง</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="spec-group">
+                                <h4><i class="fas fa-tasks"></i> เหมาะสำหรับ:</h4>
+                                <ul class="use-cases">
+                                    <li><i class="fas fa-chart-line"></i> การวิเคราะห์</li>
+                                    <li><i class="fas fa-lightbulb"></i> การให้คำแนะนำ</li>
+                                    <li><i class="fas fa-file-alt"></i> สรุปเอกสาร</li>
+                                    <li><i class="fas fa-code"></i> การเขียนโค้ด</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="model-demo">
+                            <div class="demo-preview">
+                                <div class="image-placeholder-guide">
+                                    <i class="fas fa-desktop"></i>
+                                    <p><strong>ควรใส่รูป:</strong> Claude Interface Demo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gemini -->
+                <div class="model-section" id="gemini">
+                    <div class="model-header">
+                        <div class="model-icon gemini">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="model-info">
+                            <h3>Gemini</h3>
+                            <div class="model-versions">
+                                <span class="version-badge">Gemini Pro</span>
+                                <span class="version-badge">Gemini Ultra</span>
+                            </div>
+                            <p class="model-description">AI ของ Google ที่สามารถประมวลผลข้อมูลหลากหลายรูปแบบได้</p>
+                        </div>
+                    </div>
+                    
+                    <div class="model-details">
+                        <div class="model-specs">
+                            <div class="spec-group">
+                                <h4><i class="fas fa-magic"></i> คุณสมบัติเด่น</h4>
+                                <ul class="spec-list">
+                                    <li><i class="fas fa-images"></i> รองรับรูปภาพ</li>
+                                    <li><i class="fas fa-video"></i> รองรับวิดีโอ</li>
+                                    <li><i class="fas fa-file"></i> รองรับไฟล์</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="spec-group">
+                                <h4><i class="fas fa-target"></i> เหมาะสำหรับ:</h4>
+                                <ul class="use-cases">
+                                    <li><i class="fas fa-camera"></i> วิเคราะห์รูปภาพ</li>
+                                    <li><i class="fas fa-play"></i> วิเคราะห์วิดีโอ</li>
+                                    <li><i class="fas fa-search"></i> ค้นหาข้อมูล</li>
+                                    <li><i class="fas fa-graduation-cap"></i> การศึกษา</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="model-demo">
+                            <div class="demo-preview">
+                                <div class="image-placeholder-guide">
+                                    <i class="fas fa-desktop"></i>
+                                    <p><strong>ควรใส่รูป:</strong> Gemini Interface Demo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perplexity -->
+                <div class="model-section" id="perplexity">
+                    <div class="model-header">
+                        <div class="model-icon perplexity">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="model-info">
+                            <h3>Perplexity</h3>
+                            <div class="model-versions">
+                                <span class="version-badge">Perplexity Pro</span>
+                            </div>
+                            <p class="model-description">เครื่องมือค้นหาที่ขับเคลื่อนด้วย AI พร้อมข้อมูลอ้างอิง</p>
+                        </div>
+                    </div>
+                    
+                    <div class="model-details">
+                        <div class="model-specs">
+                            <div class="spec-group">
+                                <h4><i class="fas fa-globe"></i> คุณสมบัติเด่น</h4>
+                                <ul class="spec-list">
+                                    <li><i class="fas fa-clock"></i> ข้อมูลล่าสุด</li>
+                                    <li><i class="fas fa-link"></i> มีแหล่งอ้างอิง</li>
+                                    <li><i class="fas fa-check-circle"></i> ข้อมูลน่าเชื่อถือ</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="spec-group">
+                                <h4><i class="fas fa-bullseye"></i> เหมาะสำหรับ:</h4>
+                                <ul class="use-cases">
+                                    <li><i class="fas fa-newspaper"></i> ข่าวสาร</li>
+                                    <li><i class="fas fa-chart-bar"></i> วิจัยข้อมูล</li>
+                                    <li><i class="fas fa-book"></i> การเรียนรู้</li>
+                                    <li><i class="fas fa-fact-check"></i> ตรวจสอบข้อเท็จจริง</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="model-demo">
+                            <div class="demo-preview">
+                                <div class="image-placeholder-guide">
+                                    <i class="fas fa-desktop"></i>
+                                    <p><strong>ควรใส่รูป:</strong> Perplexity Interface Demo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Comparison -->
+        <section class="model-comparison">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-balance-scale section-icon"></i>
+                    เปรียบเทียบ AI Models
+                </h2>
+                
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>AI Model</th>
+                                <th>ความเร็ว</th>
+                                <th>ความแม่นยำ</th>
+                                <th>ภาษาไทย</th>
+                                <th>ข้อมูลล่าสุด</th>
+                                <th>รองรับมีเดีย</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="model-name chatgpt"><i class="fas fa-comments"></i> ChatGPT</td>
+                                <td><div class="rating excellent"></div></td>
+                                <td><div class="rating excellent"></div></td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating limited"></div></td>
+                                <td><div class="rating limited"></div></td>
+                            </tr>
+                            <tr>
+                                <td class="model-name claude"><i class="fas fa-brain"></i> Claude</td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating excellent"></div></td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating limited"></div></td>
+                                <td><div class="rating limited"></div></td>
+                            </tr>
+                            <tr>
+                                <td class="model-name gemini"><i class="fas fa-gem"></i> Gemini</td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating excellent"></div></td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating excellent"></div></td>
+                            </tr>
+                            <tr>
+                                <td class="model-name perplexity"><i class="fas fa-search"></i> Perplexity</td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating excellent"></div></td>
+                                <td><div class="rating good"></div></td>
+                                <td><div class="rating excellent"></div></td>
+                                <td><div class="rating limited"></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="rating-legend">
+                    <div class="legend-item">
+                        <div class="rating excellent"></div>
+                        <span>ยอดเยี่ยม</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="rating good"></div>
+                        <span>ดี</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="rating limited"></div>
+                        <span>จำกัด</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Choose -->
+        <section class="how-to-choose">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marked-alt section-icon"></i>
+                    วิธีเลือก AI Model ที่เหมาะสม
+                </h2>
+                
+                <div class="choice-grid">
+                    <div class="choice-card">
+                        <div class="choice-icon writing">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3>งานเขียนและสร้างเนื้อหา</h3>
+                        <p>สำหรับการเขียนบทความ สร้างเนื้อหา หรือช่วยเหลือทั่วไป</p>
+                        <div class="recommended-model">
+                            <i class="fas fa-star"></i>
+                            <span>แนะนำ: ChatGPT</span>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-card">
+                        <div class="choice-icon analysis">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>การวิเคราะห์และให้คำแนะนำ</h3>
+                        <p>สำหรับงานที่ต้องการความคิดเชิงวิเคราะห์และคำแนะนำเชิงลึก</p>
+                        <div class="recommended-model">
+                            <i class="fas fa-star"></i>
+                            <span>แนะนำ: Claude</span>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-card">
+                        <div class="choice-icon multimedia">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h3>งานที่เกี่ยวข้องกับมีเดีย</h3>
+                        <p>สำหรับการวิเคราะห์รูปภาพ วิดีโอ หรือเอกสาร</p>
+                        <div class="recommended-model">
+                            <i class="fas fa-star"></i>
+                            <span>แนะนำ: Gemini</span>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-card">
+                        <div class="choice-icon research">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <h3>การค้นหาและวิจัย</h3>
+                        <p>สำหรับการหาข้อมูลล่าสุดและตรวจสอบข้อเท็จจริง</p>
+                        <div class="recommended-model">
+                            <i class="fas fa-star"></i>
+                            <span>แนะนำ: Perplexity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="footer-logo">
+                        <span>ICP LADDA</span>
+                    </div>
+                    <p>100 ปี แห่งการนำเสนอเทคโนโลยี AI ที่ล้ำสมัย</p>
+                </div>
+                <div class="footer-right">
+                    <p>&copy; 2024 ICP LADDA. สงวนลิขสิทธิ์.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Scripts (supabase-client.js loads the Supabase library itself) -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/ai-models.js"></script>
+    <script src="js/supabase-integration.js"></script>
+</body>
+</html>

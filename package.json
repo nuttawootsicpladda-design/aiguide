@@ -1,0 +1,12 @@
+{
+  "name": "icp-ladda-ai-guide",
+  "version": "1.0.0",
+  "description": "คู่มือการใช้งาน AI สำหรับลูกค้า ICP LADDA",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -o",
+    "start": "npx http-server -p 8000"
+  },
+  "keywords": ["ai", "guide", "icp", "ladda"],
+  "author": "ICP LADDA",
+  "license": "ISC"
+}

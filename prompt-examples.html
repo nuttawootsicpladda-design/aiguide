@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตัวอย่าง Prompt ตาม RTC Framework - ICP LADDA AI Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guide-pages.css">
+    <link rel="stylesheet" href="css/prompt-examples.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="nav-logo">
+                <span class="brand-text">ICP LADDA AI Guide</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login-guide.html" class="nav-link">การเข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings-guide.html" class="nav-link">การตั้งค่า</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai-models-guide.html" class="nav-link">เลือก AI Models</a>
+                </li>
+                <li class="nav-item">
+                    <a href="features-guide.html" class="nav-link">ฟีเจอร์</a>
+                </li>
+                <li class="nav-item">
+                    <a href="prompt-examples.html" class="nav-link active">ตัวอย่าง Prompt</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> หน้าแรก</a>
+                    <span class="separator">/</span>
+                    <span class="current">ตัวอย่าง Prompt</span>
+                </div>
+                <h1 class="page-title">ตัวอย่าง Prompt ตาม RTC Framework</h1>
+                <p class="page-description">
+                    เรียนรู้การเขียน Prompt ที่มีประสิทธิภาพด้วยเทคนิค Role-Task-Context พร้อมตัวอย่างที่ใช้งานได้จริง
+                </p>
+            </div>
+        </section>
+
+        <!-- RTC Framework Overview -->
+        <section class="rtc-overview">
+            <div class="container">
+                <div class="rtc-framework-visual">
+                    <div class="framework-title">
+                        <h2>เทคนิค Role-Task-Context (RTC)</h2>
+                        <p>กรอบการคิดที่ช่วยให้คุณได้ผลลัพธ์จาก AI ที่ตรงใจและใช้งานได้จริง</p>
+                    </div>
+                    
+                    <div class="rtc-components">
+                        <div class="rtc-component role">
+                            <div class="component-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Role (บทบาท)</h3>
+                            <p>กำหนดว่าต้องการให้ AI ทำหน้าที่เป็นใคร</p>
+                            <div class="component-examples">
+                                <span class="example-tag">นักการตลาด</span>
+                                <span class="example-tag">ครูสอนภาษา</span>
+                                <span class="example-tag">นักเขียน</span>
+                                <span class="example-tag">นักวิเคราะห์</span>
+                            </div>
+                        </div>
+
+                        <div class="rtc-component task">
+                            <div class="component-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <h3>Task (งาน)</h3>
+                            <p>บอกงานที่ต้องการให้ทำอย่างชัดเจน</p>
+                            <div class="component-examples">
+                                <span class="example-tag">เขียนบทความ</span>
+                                <span class="example-tag">วิเคราะห์ข้อมูล</span>
+                                <span class="example-tag">แปลภาษา</span>
+                                <span class="example-tag">สร้างแผน</span>
+                            </div>
+                        </div>
+
+                        <div class="rtc-component context">
+                            <div class="component-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <h3>Context (บริบท)</h3>
+                            <p>ให้ข้อมูลเพิ่มเติมที่จำเป็น</p>
+                            <div class="component-examples">
+                                <span class="example-tag">กลุ่มเป้าหมาย</span>
+                                <span class="example-tag">งบประมาณ</span>
+                                <span class="example-tag">ข้อจำกัด</span>
+                                <span class="example-tag">เป้าหมาย</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="image-placeholder-guide large">
+                        <i class="fas fa-diagram-project"></i>
+                        <p><strong>ควรใส่รูป:</strong> Diagram แสดงความสัมพันธ์ระหว่าง Role-Task-Context</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prompt Categories -->
+        <section class="prompt-categories">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-folder-open section-icon"></i>
+                    หมวดหมู่ของ Prompt
+                </h2>
+
+                <div class="category-tabs">
+                    <button class="tab-button active" data-category="business">
+                        <i class="fas fa-briefcase"></i>
+                        ธุรกิจ
+                    </button>
+                    <button class="tab-button" data-category="education">
+                        <i class="fas fa-graduation-cap"></i>
+                        การศึกษา
+                    </button>
+                    <button class="tab-button" data-category="creative">
+                        <i class="fas fa-palette"></i>
+                        สร้างสรรค์
+                    </button>
+                    <button class="tab-button" data-category="analysis">
+                        <i class="fas fa-chart-line"></i>
+                        วิเคราะห์
+                    </button>
+                    <button class="tab-button" data-category="personal">
+                        <i class="fas fa-user"></i>
+                        ส่วนตัว
+                    </button>
+                </div>
+
+                <!-- Business Prompts -->
+                <div class="tab-content active" id="business">
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>การตลาดดิจิทัล</h3>
+                                <span class="difficulty easy">ง่าย</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นผู้เชี่ยวชาญด้านการตลาดดิจิทัลที่มีประสบการณ์ 10 ปี
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> สร้างแผนการตลาดสำหรับร้านกาแฟออนไลน์
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> งบประมาณ 50,000 บาท/เดือน, กลุ่มเป้าหมายวัย 25-35 ปี, ต้องการเพิ่มยอดขาย 30% ใน 3 เดือน
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นผู้เชี่ยวชาญด้านการตลาดดิจิทัลที่มีประสบการณ์ 10 ปี โปรดสร้างแผนการตลาดสำหรับร้านกาแฟออนไลน์ที่มีงบประมาณ 50,000 บาท/เดือน กลุ่มเป้าหมายคือคนวัย 25-35 ปี ต้องการเพิ่มยอดขาย 30% ใน 3 เดือน กรุณาแบ่งแผนออกเป็นช่องทางต่างๆ และระบุงบประมาณสำหรับแต่ละช่องทาง
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>วิเคราะห์คู่แข่ง</h3>
+                                <span class="difficulty medium">ปานกลาง</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นนักวิเคราะห์ธุรกิจที่เชี่ยวชาญด้านการวิเคราะห์คู่แข่ง
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> วิเคราะห์จุดแข็ง จุดอ่อน โอกาส และความเสี่ยง (SWOT) ของคู่แข่ง
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> ธุรกิจแอปพลิเคชันส่งอาหาร ในตลาดประเทศไทย เปรียบเทียบกับ GrabFood และ FoodPanda
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นนักวิเคราะห์ธุรกิจที่เชี่ยวชาญด้านการวิเคราะห์คู่แข่ง โปรดวิเคราะห์จุดแข็ง จุดอ่อน โอกาส และความเสี่ยง (SWOT) ของธุรกิจแอปพลิเคชันส่งอาหารในตลาดประเทศไทย โดยเปรียบเทียบกับ GrabFood และ FoodPanda กรุณาแสดงผลในรูปแบบตารางและให้คำแนะนำเชิงกลยุทธ์สำหรับการแข่งขัน
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Prompts -->
+                <div class="tab-content" id="education">
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>สร้างแผนการเรียน</h3>
+                                <span class="difficulty easy">ง่าย</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นครูสอนภาษาอังกฤษที่มีประสบการณ์ 15 ปี
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> สร้างแผนการเรียนภาษาอังกฤษสำหรับผู้เริ่มต้น
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> นักเรียนวัยทำงาน เรียน 1 ชั่วโมงต่อวัน เป้าหมายสื่อสารในที่ทำงานได้ภายใน 6 เดือน
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นครูสอนภาษาอังกฤษที่มีประสบการณ์ 15 ปี โปรดสร้างแผนการเรียนภาษาอังกฤษสำหรับผู้เริ่มต้นที่เป็นนักเรียนวัยทำงาน ใช้เวลาเรียน 1 ชั่วโมงต่อวัน โดยมีเป้าหมายให้สามารถสื่อสารในที่ทำงานได้ภายใน 6 เดือน กรุณาแบ่งเป็นสัปดาห์ละหัวข้อ พร้อมกิจกรรมการเรียนรู้และการประเมินผล
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>อธิบายแนวคิดยาก</h3>
+                                <span class="difficulty medium">ปานกลาง</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นครูสอนวิทยาศาสตร์ที่เก่งในการอธิบายเรื่องยากให้เข้าใจง่าย
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> อธิบายแนวคิดเรื่อง Quantum Physics ให้เด็กม.ต้นเข้าใจ
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> ใช้การเปรียบเทียบและตัวอย่างในชีวิตประจำวัน เวลาสอน 30 นาที
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นครูสอนวิทยาศาสตร์ที่เก่งในการอธิบายเรื่องยากให้เข้าใจง่าย โปรดอธิบายแนวคิดเรื่อง Quantum Physics ให้นักเรียนม.ต้นเข้าใจ โดยใช้การเปรียบเทียบและตัวอย่างในชีวิตประจำวันที่พวกเขาคุ้นเคย จัดเนื้อหาให้เหมาะสมกับเวลาสอน 30 นาที พร้อมกิจกรรมให้นักเรียนมีส่วนร่วม
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creative Prompts -->
+                <div class="tab-content" id="creative">
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>เขียนเนื้อหาสื่อสังคม</h3>
+                                <span class="difficulty easy">ง่าย</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็น Content Creator ที่เชี่ยวชาญการสร้างเนื้อหาไวรัล
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> เขียนโพสต์ Instagram สำหรับโปรโมทร้านอาหาร
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> ร้านอาหารไทยสไตล์โมเดิร์น กลุ่มเป้าหมายคนรุ่นใหม่ ต้องการ engagement สูง
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็น Content Creator ที่เชี่ยวชาญการสร้างเนื้อหาไวรัล โปรดเขียนโพสต์ Instagram สำหรับโปรโมทร้านอาหารไทยสไตล์โมเดิร์น โดยกลุ่มเป้าหมายคือคนรุ่นใหม่ วัย 18-30 ปี ต้องการให้ได้ engagement สูง กรุณาสร้าง 3 โพสต์ที่แตกต่างกัน พร้อม hashtag ที่เหมาะสม และแนะนำเวลาโพสต์ที่ดีที่สุด
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>เขียนเรื่องสั้น</h3>
+                                <span class="difficulty hard">ยาก</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นนักเขียนเรื่องสั้นที่ได้รับรางวัลระดับชาติ
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> เขียนเรื่องสั้นเรื่อง "เมื่อเทคโนโลยีเข้ามาแทนที่ความรัก"
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> ความยาว 1,500 คำ แนวไซไฟ-โรแมนซ์ เป้าหมายคือผู้อ่านวัยรุ่น
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นนักเขียนเรื่องสั้นที่ได้รับรางวัลระดับชาติ โปรดเขียนเรื่องสั้นเรื่อง "เมื่อเทคโนโลยีเข้ามาแทนที่ความรัก" ความยาว 1,500 คำ แนวไซไฟ-โรแมนซ์ เป้าหมายคือผู้อ่านวัยรุ่น ต้องมีการพัฒนาตัวละคร โครงเรื่องที่น่าติดตาม และข้อความที่ทำให้คิดได้ กรุณาแบ่งเป็น 3 ตอน พร้อมชื่อเรื่องที่น่าสนใจ
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Prompts -->
+                <div class="tab-content" id="analysis">
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>วิเคราะห์แนวโน้มตลาด</h3>
+                                <span class="difficulty medium">ปานกลาง</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นนักวิเคราะห์ตลาดหลักทรัพย์ระดับอาวุโส
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> วิเคราะห์แนวโน้มราคาทองคำในปี 2024
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> พิจารณาจากปัจจัยเศรษฐกิจโลก อัตราเงินเฟ้อ และความขัดแย้งทางภูมิรัฐศาสตร์
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นนักวิเคราะห์ตลาดหลักทรัพย์ระดับอาวุโส โปรดวิเคราะห์แนวโน้มราคาทองคำในปี 2024 โดยพิจารณาจากปัจจัยเศรษฐกิจโลก อัตราเงินเฟ้อ และความขัดแย้งทางภูมิรัฐศาสตร์ กรุณาให้การวิเคราะห์แบบ Technical และ Fundamental พร้อมคำแนะนำการลงทุนสำหรับนักลงทุนแต่ละประเภท
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>วิเคราะห์ข้อมูลลูกค้า</h3>
+                                <span class="difficulty hard">ยาก</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็น Data Scientist ที่เชี่ยวชาญด้าน Customer Analytics
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> วิเคราะห์พฤติกรรมการซื้อและแบ่งกลุ่มลูกค้า
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> บริษัท E-commerce มีข้อมูลลูกค้า 100,000 คน ต้องการเพิ่มยอดขายต่อคน
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็น Data Scientist ที่เชี่ยวชาญด้าน Customer Analytics โปรดวิเคราะห์พฤติกรรมการซื้อและแบ่งกลุ่มลูกค้าสำหรับบริษัท E-commerce ที่มีข้อมูลลูกค้า 100,000 คน โดยมีเป้าหมายเพื่อเพิ่มยอดขายต่อคน กรุณาเสนอวิธีการ Segmentation, กลยุทธ์การตลาดสำหรับแต่ละกลุ่ม และ KPI ที่ใช้วัดผล
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Prompts -->
+                <div class="tab-content" id="personal">
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>วางแผนการท่องเที่ยว</h3>
+                                <span class="difficulty easy">ง่าย</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นไกด์ท่องเที่ยวมืออาชีพที่รู้จักเมืองไทยดี
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> วางแผนการท่องเที่ยวเชิงวัฒนธรรมในกรุงเทพฯ
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> 3 วัน 2 คืน งบประมาณ 15,000 บาท สำหรับครอบครัว 4 คน
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นไกด์ท่องเที่ยวมืออาชีพที่รู้จักเมืองไทยดี โปรดวางแผนการท่องเที่ยวเชิงวัฒนธรรมในกรุงเทพฯ เป็นเวลา 3 วัน 2 คืน งบประมาณ 15,000 บาท สำหรับครอบครัว 4 คน (ผู้ใหญ่ 2 คน เด็ก 2 คน) กรุณาแนะนำสถานที่ท่องเที่ยว ที่พัก อาหาร และการเดินทาง พร้อมรายละเอียดค่าใช้จ่าย
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prompt-card">
+                            <div class="prompt-header">
+                                <h3>แผนฟิตเนส</h3>
+                                <span class="difficulty medium">ปานกลาง</span>
+                            </div>
+                            <div class="prompt-content">
+                                <div class="rtc-breakdown">
+                                    <div class="rtc-part role-part">
+                                        <strong>Role:</strong> คุณเป็นเทรนเนอร์ส่วนตัวที่ได้รับการรับรอง
+                                    </div>
+                                    <div class="rtc-part task-part">
+                                        <strong>Task:</strong> สร้างโปรแกรมออกกำลังกายสำหรับการลดน้ำหนัก
+                                    </div>
+                                    <div class="rtc-part context-part">
+                                        <strong>Context:</strong> ผู้หญิงอายุ 35 ปี น้ำหนัก 70 กก. เป้าหมายลด 10 กก. ใน 4 เดือน ออกกำลังกายได้ 3-4 ครั้งต่อสัปดาห์
+                                    </div>
+                                </div>
+                                
+                                <div class="full-prompt">
+                                    <h4>Prompt เต็ม:</h4>
+                                    <div class="prompt-text">
+                                        คุณเป็นเทรนเนอร์ส่วนตัวที่ได้รับการรับรอง โปรดสร้างโปรแกรมออกกำลังกายสำหรับการลดน้ำหนักสำหรับผู้หญิงอายุ 35 ปี น้ำหนัก 70 กิโลกรัม มีเป้าหมายลดน้ำหนัก 10 กิโลกรัมใน 4 เดือน สามารถออกกำลังกายได้ 3-4 ครั้งต่อสัปดาห์ กรุณาแบ่งเป็นรายสัปดาห์ พร้อมคำแนะนำด้านอาหาร และวิธีการวัดผล
+                                    </div>
+                                    <button class="copy-prompt-btn" onclick="copyPrompt(this)">
+                                        <i class="fas fa-copy"></i> คัดลอก Prompt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prompt Builder Tool -->
+        <section class="prompt-builder">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-tools section-icon"></i>
+                    เครื่องมือสร้าง Prompt
+                </h2>
+                
+                <div class="builder-container">
+                    <div class="builder-form">
+                        <div class="form-section">
+                            <label for="role-input">
+                                <i class="fas fa-user-tie"></i>
+                                Role (บทบาท)
+                            </label>
+                            <input type="text" id="role-input" placeholder="เช่น: คุณเป็นผู้เชี่ยวชาญด้าน..." />
+                            <small>กำหนดบทบาทที่ต้องการให้ AI แสดง</small>
+                        </div>
+
+                        <div class="form-section">
+                            <label for="task-input">
+                                <i class="fas fa-tasks"></i>
+                                Task (งาน)
+                            </label>
+                            <textarea id="task-input" placeholder="เช่น: โปรดสร้าง/วิเคราะห์/เขียน..."></textarea>
+                            <small>บอกงานที่ต้องการให้ทำอย่างชัดเจน</small>
+                        </div>
+
+                        <div class="form-section">
+                            <label for="context-input">
+                                <i class="fas fa-info-circle"></i>
+                                Context (บริบท)
+                            </label>
+                            <textarea id="context-input" placeholder="เช่น: โดยมีเงื่อนไข/งบประมาณ/กลุ่มเป้าหมาย..."></textarea>
+                            <small>ให้ข้อมูลเพิ่มเติมที่จำเป็นสำหรับงาน</small>
+                        </div>
+
+                        <button class="generate-btn" onclick="generatePrompt()">
+                            <i class="fas fa-magic"></i>
+                            สร้าง Prompt
+                        </button>
+                    </div>
+
+                    <div class="builder-result">
+                        <h3>Prompt ที่สร้างขึ้น:</h3>
+                        <div class="generated-prompt" id="generated-prompt">
+                            <p class="placeholder-text">
+                                <i class="fas fa-arrow-left"></i>
+                                กรอกข้อมูลทางซ้ายเพื่อสร้าง Prompt
+                            </p>
+                        </div>
+                        <button class="copy-generated-btn" id="copy-generated-btn" onclick="copyGeneratedPrompt()" style="display: none;">
+                            <i class="fas fa-copy"></i>
+                            คัดลอก Prompt
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="best-practices bg-light">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-star section-icon"></i>
+                    เคล็ดลับการเขียน Prompt ที่ดี
+                </h2>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>เจาะจงและชัดเจน</h3>
+                        <p>ใช้คำที่มีความหมายเฉพาะเจาะจง หลีกเลี่ยงคำที่มีความหมายกว้างๆ หรือคลุมเครือ</p>
+                        <div class="example">
+                            <strong>ดี:</strong> "สร้างแผนการตลาดสำหรับร้านกาแฟ"<br>
+                            <strong>ไม่ดี:</strong> "ช่วยเรื่องธุรกิจหน่อย"
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-list-ol"></i>
+                        </div>
+                        <h3>ให้โครงสร้าง</h3>
+                        <p>กำหนดรูปแบบการตอบที่ต้องการ เช่น แบ่งเป็นหัวข้อ ใช้ตารง หรือแสดงเป็นขั้นตอน</p>
+                        <div class="example">
+                            <strong>ดี:</strong> "แบ่งเป็น 5 หัวข้อ พร้อมตัวอย่าง"<br>
+                            <strong>ไม่ดี:</strong> "ตอบมาให้หน่อย"
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-ruler"></i>
+                        </div>
+                        <h3>กำหนดขอบเขต</h3>
+                        <p>ระบุข้อจำกัดต่างๆ เช่น ความยาว งบประมาณ เวลา หรือเงื่อนไขพิเศษ</p>
+                        <div class="example">
+                            <strong>ดี:</strong> "ความยาวไม่เกิน 500 คำ"<br>
+                            <strong>ไม่ดี:</strong> "เขียนให้สั้นๆ"
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>ระบุกลุ่มเป้าหมาย</h3>
+                        <p>บอกว่าผลงานนี้จะนำเสนอให้ใคร เพื่อให้ AI ปรับโทนและความซับซ้อนให้เหมาะสม</p>
+                        <div class="example">
+                            <strong>ดี:</strong> "สำหรับผู้บริหารระดับสูง"<br>
+                            <strong>ไม่ดี:</strong> "ให้คนอื่นดู"
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <h3>ทดสอบและปรับปรุง</h3>
+                        <p>ลองใช้ Prompt แล้วปรับปรุงตามผลลัพธ์ที่ได้ อย่าลังเลที่จะเปลี่ยนแปลง</p>
+                        <div class="example">
+                            <strong>ดี:</strong> ทดลอง > ประเมินผล > ปรับปรุง<br>
+                            <strong>ไม่ดี:</strong> ใช้ Prompt เดิมตลอด
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>ให้ตัวอย่าง</h3>
+                        <p>หากต้องการรูปแบบเฉพาะ ให้ตัวอย่างที่ชัดเจนเพื่อให้ AI เข้าใจตรงกัน</p>
+                        <div class="example">
+                            <strong>ดี:</strong> "เหมือนตัวอย่างนี้: [ใส่ตัวอย่าง]"<br>
+                            <strong>ไม่ดี:</strong> "ทำแบบสวยๆ"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="features-guide.html" class="nav-btn prev">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>
+                            <small>ก่อนหน้า</small>
+                            <strong>ฟีเจอร์ OpenWebUI</strong>
+                        </span>
+                    </a>
+                    <a href="settings-guide.html" class="nav-btn next">
+                        <span>
+                            <small>ถัดไป</small>
+                            <strong>การตั้งค่า</strong>
+                        </span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="footer-logo">
+                        <span>ICP LADDA</span>
+                    </div>
+                    <p>100 ปี แห่งการนำเสนอเทคโนโลยี AI ที่ล้ำสมัย</p>
+                </div>
+                <div class="footer-right">
+                    <p>&copy; 2024 ICP LADDA. สงวนลิขสิทธิ์.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Scripts (supabase-client.js loads the Supabase library itself) -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/guide-pages.js"></script>
+    <script src="js/prompt-builder.js"></script>
+    <script src="js/supabase-integration.js"></script>
+</body>
+</html>

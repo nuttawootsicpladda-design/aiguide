@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการเข้าสู่ระบบ - ICP LADDA AI Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guide-pages.css">
+    <link rel="stylesheet" href="css/admin-auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="nav-logo">
+                <span class="brand-text">ICP LADDA AI Guide</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login-guide.html" class="nav-link active">การเข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings-guide.html" class="nav-link">การตั้งค่า</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai-models-guide.html" class="nav-link">เลือก AI Models</a>
+                </li>
+                <li class="nav-item">
+                    <a href="features-guide.html" class="nav-link">ฟีเจอร์</a>
+                </li>
+                <li class="nav-item">
+                    <a href="prompt-examples.html" class="nav-link">ตัวอย่าง Prompt</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> หน้าแรก</a>
+                    <span class="separator">/</span>
+                    <span class="current">การเข้าสู่ระบบ</span>
+                </div>
+                <h1 class="page-title">คู่มือการเข้าสู่ระบบ</h1>
+                <p class="page-description">
+                    เรียนรู้วิธีการเข้าสู่ระบบและเริ่มต้นใช้งาน AI ต่างๆ อย่างง่ายดาย
+                </p>
+            </div>
+        </section>
+
+        <!-- Quick Access Links -->
+        <section class="quick-links">
+            <div class="container">
+                <div class="links-grid">
+                    <a href="#access-url" class="quick-link">
+                        <i class="fas fa-link"></i>
+                        <span>URL เข้าสู่ระบบ</span>
+                    </a>
+                    <a href="#login-steps" class="quick-link">
+                        <i class="fas fa-list-ol"></i>
+                        <span>ขั้นตอนการ Login</span>
+                    </a>
+                    <a href="#first-setup" class="quick-link">
+                        <i class="fas fa-cog"></i>
+                        <span>การตั้งค่าครั้งแรก</span>
+                    </a>
+                    <a href="#troubleshooting" class="quick-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>แก้ไขปัญหา</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Access URL Section -->
+        <section id="access-url" class="content-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-link section-icon"></i>
+                    URL สำหรับเข้าสู่ระบบ
+                </h2>
+                
+                <div class="info-card highlight">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>ที่อยู่เว็บไซต์</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="url-container">
+                            <code class="url-display">https://aivip.icpladda.com/</code>
+                            <button class="btn btn-copy" onclick="copyToClipboard('https://aivip.icpladda.com/')"
+                                <i class="fas fa-copy"></i>
+                                คัดลอก
+                            </button>
+                        </div>
+                        <p class="note">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>หมายเหตุ:</strong> กรุณาบันทึก URL นี้ไว้เพื่อความสะดวกในการเข้าใช้งาน
+                        </p>
+                    </div>
+                </div>
+
+                <div class="image-placeholder-guide" id="login-homepage">
+                    <i class="fas fa-browser"></i>
+                    <p><strong>ควรใส่รูป:</strong> หน้าจอแรกของเว็บไซต์</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Steps Section -->
+        <section id="login-steps" class="content-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-list-ol section-icon"></i>
+                    ขั้นตอนการเข้าสู่ระบบ
+                </h2>
+
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>เปิดเว็บเบราว์เซอร์</h3>
+                            <p>เปิดเว็บเบราว์เซอร์ที่คุณใช้งาน เช่น Chrome, Firefox, Safari หรือ Edge</p>
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-browser"></i>
+                                <p><strong>ควรใส่รูป:</strong> ไอคอนเว็บเบราว์เซอร์ต่างๆ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>ไปที่ URL ของเว็บไซต์</h3>
+                            <p>พิมพ์หรือคัดลอกลิงก์ https://aivip.icpladda.com/ ไปที่แถบที่อยู่ของเบราว์เซอร์</p>
+                            <div class="code-block">
+                                <code>https://aivip.icpladda.com/</code>
+                                <button class="copy-btn" onclick="copyToClipboard('https://aivip.icpladda.com/')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-location-arrow"></i>
+                                <p><strong>ควรใส่รูป:</strong> การพิมพ์ URL ในแถบที่อยู่ของเบราว์เซอร์</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>เลือกวิธีการเข้าสู่ระบบ</h3>
+                            <p>ในหน้าแรกของเว็บไซต์ จะมีตัวเลือกสำหรับการเข้าสู่ระบบ</p>
+                            
+                            <div class="login-options">
+                                <div class="option-card">
+                                    <i class="fas fa-user-plus"></i>
+                                    <h4>สมัครสมาชิกใหม่ (Sign Up)</h4>
+                                    <p>สำหรับผู้ที่ยังไม่เคยใช้งาน</p>
+                                </div>
+                                <div class="option-card">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <h4>เข้าสู่ระบบ (Sign In)</h4>
+                                    <p>สำหรับผู้ที่มีบัญชีแล้ว</p>
+                                </div>
+                            </div>
+                            
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <p><strong>ควรใส่รูป:</strong> หน้าจอแสดงตัวเลือก Sign Up และ Sign In</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>กรอกข้อมูลการเข้าสู่ระบบ</h3>
+                            <p>กรอกข้อมูลที่จำเป็นตามที่ระบบร้องขอ</p>
+                            
+                            <div class="form-info">
+                                <h4>ข้อมูลที่ต้องกรอก:</h4>
+                                <ul class="info-list">
+                                    <li><i class="fas fa-envelope"></i> อีเมล (Email Address)</li>
+                                    <li><i class="fas fa-lock"></i> รหัสผ่าน (Password)</li>
+                                    <li><i class="fas fa-user"></i> ชื่อผู้ใช้ (Username) - สำหรับสมัครใหม่</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning-box">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p><strong>ข้อควรระวัง:</strong> ใช้รหัสผ่านที่แข็งแรงและไม่เปิดเผยให้ผู้อื่น</p>
+                            </div>
+                            
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-edit"></i>
+                                <p><strong>ควรใส่รูป:</strong> ฟอร์มการกรอกข้อมูลเข้าสู่ระบบ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>คลิกเข้าสู่ระบบ</h3>
+                            <p>หลังจากกรอกข้อมูลครบถ้วนแล้ว ให้คลิกปุ่ม "เข้าสู่ระบบ" หรือ "Sign In"</p>
+                            
+                            <div class="success-info">
+                                <i class="fas fa-check-circle"></i>
+                                <p>หากข้อมูลถูกต้อง ระบบจะนำคุณเข้าสู่หน้าหลักของเว็บไซต์</p>
+                            </div>
+                            
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <p><strong>ควรใส่รูป:</strong> ปุ่มเข้าสู่ระบบและหน้าจอหลังจาก login สำเร็จ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- First Setup Section -->
+        <section id="first-setup" class="content-section bg-light">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-cog section-icon"></i>
+                    การตั้งค่าครั้งแรก
+                </h2>
+
+                <div class="setup-grid">
+                    <div class="setup-card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                        <h3>ปรับแต่งโปรไฟล์</h3>
+                        <ul>
+                            <li>อัปโหลดรูปโปรไฟล์</li>
+                            <li>เปลี่ยนชื่อผู้ใช้ (ถ้าต้องการ)</li>
+                            <li>ตั้งค่าภาษาที่ต้องการ</li>
+                        </ul>
+                        <div class="image-placeholder-guide small">
+                            <i class="fas fa-user-circle"></i>
+                            <p>รูปหน้าตั้งค่าโปรไฟล์</p>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <div class="card-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>เลือก AI Model</h3>
+                        <ul>
+                            <li>ChatGPT สำหรับการสนทนาทั่วไป</li>
+                            <li>Claude สำหรับการวิเคราะห์</li>
+                            <li>Gemini สำหรับงานหลากหลาย</li>
+                            <li>Perplexity สำหรับการค้นหา</li>
+                        </ul>
+                        <div class="image-placeholder-guide small">
+                            <i class="fas fa-list"></i>
+                            <p>รูปรายการ AI Models</p>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <div class="card-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>ปรับแต่งธีม</h3>
+                        <ul>
+                            <li>เลือกธีมสี (Light/Dark)</li>
+                            <li>ตั้งค่าขนาดฟอนต์</li>
+                            <li>ปรับแต่งเลย์เอาต์</li>
+                        </ul>
+                        <div class="image-placeholder-guide small">
+                            <i class="fas fa-paint-brush"></i>
+                            <p>รูปการตั้งค่าธีม</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>เคล็ดลับ</h3>
+                    <p>คุณสามารถเปลี่ยนการตั้งค่าเหล่านี้ได้ทุกเมื่อผ่านเมนู Settings ที่มุมขวาบนของหน้าจอ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting Section -->
+        <section id="troubleshooting" class="content-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-question-circle section-icon"></i>
+                    แก้ไขปัญหาที่พบบ่อย
+                </h2>
+
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>ลืมรหัสผ่าน</span>
+                            <i class="fas fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>1. คลิกที่ลิงก์ "Forgot Password" ในหน้า Login</p>
+                            <p>2. กรอกอีเมลที่ใช้สมัครสมาชิก</p>
+                            <p>3. ตรวจสอบอีเมลและคลิกลิงก์รีเซ็ตรหัสผ่าน</p>
+                            <p>4. กำหนดรหัสผ่านใหม่</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <i class="fas fa-wifi"></i>
+                            <span>เว็บไซต์โหลดไม่ได้</span>
+                            <i class="fas fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>1. ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</p>
+                            <p>2. ลองรีเฟรชหน้าเว็บ (F5 หรือ Ctrl+R)</p>
+                            <p>3. ลบ Cache และ Cookies ของเบราว์เซอร์</p>
+                            <p>4. ลองใช้เบราว์เซอร์อื่นหากปัญหายังคงอยู่</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <i class="fas fa-user-times"></i>
+                            <span>ไม่สามารถสร้างบัญชีใหม่ได้</span>
+                            <i class="fas fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>1. ตรวจสอบว่าอีเมลที่ใช้ยังไม่เคยมีการสมัครสมาชิก</p>
+                            <p>2. ใช้รหัสผ่านที่มีความแข็งแรง (อย่างน้อย 8 ตัวอักษร)</p>
+                            <p>3. ตรวจสอบการสะกดอีเมลให้ถูกต้อง</p>
+                            <p>4. หากยังมีปัญหา กรุณาติดต่อทีม Support</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>ใช้งานบนมือถือไม่ได้</span>
+                            <i class="fas fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>1. ตรวจสอบว่าเบราว์เซอร์เป็นเวอร์ชันล่าสุด</p>
+                            <p>2. ลองหมุนหน้าจอให้อยู่ในแนวนอน</p>
+                            <p>3. ลบ Cache และรีสตาร์ทแอปเบราว์เซอร์</p>
+                            <p>4. ลองใช้แอปเบราว์เซอร์อื่น เช่น Chrome, Firefox</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-box">
+                    <i class="fas fa-headset"></i>
+                    <h3>ยังมีปัญหา?</h3>
+                    <p>หากคุณยังคงพบปัญหา กรุณาติดต่อทีมสนับสนุนของ ICP LADDA</p>
+                    <div class="contact-methods">
+                        <span class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            support@icpladda.com
+                        </span>
+                        <span class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            02-123-4567
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-btn prev">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>
+                            <small>ก่อนหน้า</small>
+                            <strong>หน้าแรก</strong>
+                        </span>
+                    </a>
+                    <a href="settings-guide.html" class="nav-btn next">
+                        <span>
+                            <small>ถัดไป</small>
+                            <strong>การตั้งค่า</strong>
+                        </span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="footer-logo">
+                        <span>ICP LADDA</span>
+                    </div>
+                    <p>100 ปี แห่งการนำเสนอเทคโนโลยี AI ที่ล้ำสมัย</p>
+                </div>
+                <div class="footer-right">
+                    <p>&copy; 2024 ICP LADDA. สงวนลิขสิทธิ์.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <!-- Application Scripts - supabase-client.js loads the Supabase library itself -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/guide-pages.js"></script>
+    <script src="js/supabase-integration.js"></script>
+</body>
+</html>

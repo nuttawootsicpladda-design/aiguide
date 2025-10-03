@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟีเจอร์ของเว็บไซต์ - ICP LADDA AI Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guide-pages.css">
+    <link rel="stylesheet" href="css/admin-auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="nav-logo">
+                <span class="brand-text">ICP LADDA AI Guide</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">หน้าแรก</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login-guide.html" class="nav-link">การเข้าสู่ระบบ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings-guide.html" class="nav-link">การตั้งค่า</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai-models-guide.html" class="nav-link">เลือก AI Models</a>
+                </li>
+                <li class="nav-item">
+                    <a href="features-guide.html" class="nav-link active">ฟีเจอร์</a>
+                </li>
+                <li class="nav-item">
+                    <a href="prompt-examples.html" class="nav-link">ตัวอย่าง Prompt</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> หน้าแรก</a>
+                    <span class="separator">/</span>
+                    <span class="current">ฟีเจอร์</span>
+                </div>
+                <h1 class="page-title">ฟีเจอร์ของเว็บไซต์</h1>
+                <p class="page-description">
+                    ค้นพบฟีเจอร์ที่มีประโยชน์ทั้งหมดของเว็บไซต์ที่จะช่วยให้คุณใช้งาน AI ได้อย่างมีประสิทธิภาพ
+                </p>
+            </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="quick-links">
+            <div class="container">
+                <div class="links-grid">
+                    <a href="#chat-features" class="quick-link">
+                        <i class="fas fa-comments"></i>
+                        <span>ฟีเจอร์การสนทนา</span>
+                    </a>
+                    <a href="#file-handling" class="quick-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>การจัดการไฟล์</span>
+                    </a>
+                    <a href="#advanced-features" class="quick-link">
+                        <i class="fas fa-cogs"></i>
+                        <span>ฟีเจอร์ขั้นสูง</span>
+                    </a>
+                    <a href="#productivity" class="quick-link">
+                        <i class="fas fa-rocket"></i>
+                        <span>เครื่องมือเพิ่มผลผลิต</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Features Section -->
+        <section id="chat-features" class="content-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-comments section-icon"></i>
+                    ฟีเจอร์การสนทนา
+                </h2>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>สลับ AI Models</h3>
+                        <p>เปลี่ยน AI Model ได้ทันทีในระหว่างการสนทนา โดยไม่ต้องเริ่มใหม่</p>
+                        
+                        <div class="feature-demo">
+                            <div class="demo-step">
+                                <span class="step-num">1</span>
+                                <span>คลิกที่ชื่อ AI Model ด้านบนของแชท</span>
+                            </div>
+                            <div class="demo-step">
+                                <span class="step-num">2</span>
+                                <span>เลือก Model ใหม่จากรายการ</span>
+                            </div>
+                            <div class="demo-step">
+                                <span class="step-num">3</span>
+                                <span>สนทนาต่อด้วย AI ตัวใหม่</span>
+                            </div>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-exchange-alt"></i>
+                            <p><strong>ควรใส่รูป:</strong> การสลับ AI Models ในแชท</p>
+                        </div>
+
+                        <div class="use-cases">
+                            <h4>เมื่อไหร่ควรใช้:</h4>
+                            <ul>
+                                <li>ต้องการมุมมองที่แตกต่าง</li>
+                                <li>งานต้องการความเชี่ยวชาญเฉพาะ</li>
+                                <li>เปรียบเทียบคำตอบจาก AI ต่างๆ</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>ประวัติการสนทนา</h3>
+                        <p>เก็บบันทึกบทสนทนาทั้งหมด ค้นหาและกลับไปดูได้ทุกเมื่อ</p>
+                        
+                        <div class="feature-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-search"></i>
+                                <span>ค้นหาในประวัติ</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-star"></i>
+                                <span>บุ๊คมาร์คสำคัญ</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-download"></i>
+                                <span>ส่งออกเป็นไฟล์</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-share"></i>
+                                <span>แชร์บทสนทนา</span>
+                            </div>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-list"></i>
+                            <p><strong>ควรใส่รูป:</strong> หน้าจอประวัติการสนทนา</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clone"></i>
+                        </div>
+                        <h3>แชทหลายเธรด</h3>
+                        <p>สร้างการสนทนาหลายเธรดพร้อมกัน แต่ละเธรดมีบริบทแยกกัน</p>
+                        
+                        <div class="thread-example">
+                            <div class="thread-item">
+                                <i class="fas fa-briefcase"></i>
+                                <span>เธรด 1: งานธุรกิจ</span>
+                            </div>
+                            <div class="thread-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>เธรด 2: การเรียน</span>
+                            </div>
+                            <div class="thread-item">
+                                <i class="fas fa-palette"></i>
+                                <span>เธรด 3: โปรเจ็คสร้างสรรค์</span>
+                            </div>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-window-restore"></i>
+                            <p><strong>ควรใส่รูป:</strong> การจัดการหลายเธรด</p>
+                        </div>
+
+                        <div class="pro-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> ตั้งชื่อเธรดให้สื่อความหมาย เช่น "วิเคราะห์ตลาด Q4" หรือ "แผนการตลาด 2024"
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Auto-Complete</h3>
+                        <p>ระบบแนะนำคำและประโยคอัตโนมัติ ช่วยพิมพ์ให้เร็วขึ้น</p>
+                        
+                        <div class="autocomplete-demo">
+                            <div class="typing-area">
+                                <span class="typed-text">โปรดช่วย</span>
+                                <span class="suggested-text">วิเคราะห์ข้อมูลยอดขายของเรา</span>
+                            </div>
+                            <small>กด Tab เพื่อยอมรับคำแนะนำ</small>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-keyboard"></i>
+                            <p><strong>ควรใส่รูป:</strong> ตัวอย่าง Auto-complete ในการพิมพ์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- File Handling Section -->
+        <section id="file-handling" class="content-section bg-light">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt section-icon"></i>
+                    การจัดการไฟล์
+                </h2>
+
+                <div class="file-features">
+                    <div class="file-feature-card">
+                        <div class="card-header">
+                            <i class="fas fa-file-upload"></i>
+                            <h3>อัปโหลดเอกสาร</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>อัปโหลดไฟล์เอกสารให้ AI วิเคราะห์ สรุป หรือตอบคำถาม</p>
+                            
+                            <div class="supported-formats">
+                                <h4>รูปแบบไฟล์ที่รองรับ:</h4>
+                                <div class="format-grid">
+                                    <div class="format-item">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span>PDF</span>
+                                    </div>
+                                    <div class="format-item">
+                                        <i class="fas fa-file-word"></i>
+                                        <span>DOCX</span>
+                                    </div>
+                                    <div class="format-item">
+                                        <i class="fas fa-file-excel"></i>
+                                        <span>XLSX</span>
+                                    </div>
+                                    <div class="format-item">
+                                        <i class="fas fa-file-powerpoint"></i>
+                                        <span>PPTX</span>
+                                    </div>
+                                    <div class="format-item">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span>TXT</span>
+                                    </div>
+                                    <div class="format-item">
+                                        <i class="fas fa-file-csv"></i>
+                                        <span>CSV</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upload-demo">
+                                <h4>วิธีการใช้งาน:</h4>
+                                <ol>
+                                    <li>คลิกปุ่ม 📎 (แนบไฟล์)</li>
+                                    <li>เลือกไฟล์จากเครื่องของคุณ</li>
+                                    <li>รอระบบประมวลผล</li>
+                                    <li>ถามคำถามเกี่ยวกับเนื้อหา</li>
+                                </ol>
+                            </div>
+
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-upload"></i>
+                                <p><strong>ควรใส่รูป:</strong> หน้าจออัปโหลดไฟล์</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="file-feature-card">
+                        <div class="card-header">
+                            <i class="fas fa-image"></i>
+                            <h3>วิเคราะห์รูปภาพ</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>อัปโหลดรูปภาพให้ AI อธิบาย วิเคราะห์ หรือแปลข้อความในรูป</p>
+                            
+                            <div class="image-capabilities">
+                                <div class="capability-item">
+                                    <i class="fas fa-eye"></i>
+                                    <div>
+                                        <h5>อธิบายรูปภาพ</h5>
+                                        <p>บอกรายละเอียดสิ่งที่เห็นในภาพ</p>
+                                    </div>
+                                </div>
+                                <div class="capability-item">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <div>
+                                        <h5>วิเคราะห์กราฟ/ชาร์ต</h5>
+                                        <p>อ่านข้อมูลและสรุปแนวโน้ม</p>
+                                    </div>
+                                </div>
+                                <div class="capability-item">
+                                    <i class="fas fa-language"></i>
+                                    <div>
+                                        <h5>แปลข้อความในรูป</h5>
+                                        <p>อ่าน OCR และแปลภาษา</p>
+                                    </div>
+                                </div>
+                                <div class="capability-item">
+                                    <i class="fas fa-search"></i>
+                                    <div>
+                                        <h5>ค้นหารายละเอียด</h5>
+                                        <p>หาข้อมูลเฉพาะในภาพ</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-camera"></i>
+                                <p><strong>ควรใส่รูป:</strong> การวิเคราะห์รูปภาพด้วย AI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-tips">
+                    <h3>เคล็ดลับการใช้งานไฟล์</h3>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <i class="fas fa-compress-alt"></i>
+                            <h4>ขนาดไฟล์</h4>
+                            <p>ขนาดไฟล์สูงสุด 25MB ต่อไฟล์</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-language"></i>
+                            <h4>ภาษา</h4>
+                            <p>รองรับเอกสารภาษาไทยและอังกฤษ</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>ความปลอดภัย</h4>
+                            <p>ไฟล์จะถูกลบหลังจากประมวลผลเสร็จ</p>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-clock"></i>
+                            <h4>เวลาประมวลผล</h4>
+                            <p>ใช้เวลา 10-30 วินาที ขึ้นกับขนาดไฟล์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Features Section -->
+        <section id="advanced-features" class="content-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-cogs section-icon"></i>
+                    ฟีเจอร์ขั้นสูง
+                </h2>
+
+                <div class="advanced-grid">
+                    <div class="advanced-feature">
+                        <div class="feature-header">
+                            <i class="fas fa-code"></i>
+                            <h3>Code Assistant</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>ช่วยเขียน แก้ไข และอธิบายโค้ดในภาษาต่างๆ</p>
+                            
+                            <div class="code-languages">
+                                <span class="lang-tag">Python</span>
+                                <span class="lang-tag">JavaScript</span>
+                                <span class="lang-tag">Java</span>
+                                <span class="lang-tag">C++</span>
+                                <span class="lang-tag">PHP</span>
+                                <span class="lang-tag">SQL</span>
+                                <span class="lang-tag">HTML/CSS</span>
+                                <span class="lang-tag">และอื่นๆ</span>
+                            </div>
+
+                            <div class="code-example">
+                                <div class="code-request">
+                                    <strong>คำสั่ง:</strong> "เขียน function Python คำนวณดอกเบ้ียทบต้น"
+                                </div>
+                                <div class="code-response">
+                                    <pre><code>def compound_interest(principal, rate, time, frequency):
+    return principal * (1 + rate/frequency)**(frequency*time)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-laptop-code"></i>
+                                <p><strong>ควรใส่รูป:</strong> ตัวอย่างการเขียนโค้ดด้วย AI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="advanced-feature">
+                        <div class="feature-header">
+                            <i class="fas fa-brain"></i>
+                            <h3>Custom Instructions</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>กำหนดคำแนะนำส่วนตัวให้ AI จดจำลักษณะการตอบที่คุณต้องการ</p>
+                            
+                            <div class="instruction-examples">
+                                <div class="example-item">
+                                    <h5>ตัวอย่างคำแนะนำ:</h5>
+                                    <ul>
+                                        <li>ตอบเป็นภาษาไทยเสมอ</li>
+                                        <li>ใช้น้ำเสียงเป็นกันเองแต่สุภาพ</li>
+                                        <li>ให้ตัวอย่างประกอบคำอธิบาย</li>
+                                        <li>เน้นการใช้งานจริง</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="instruction-setup">
+                                <h5>วิธีตั้งค่า:</h5>
+                                <ol>
+                                    <li>ไปที่ Settings > Custom Instructions</li>
+                                    <li>เขียนคำแนะนำที่ต้องการ</li>
+                                    <li>บันทึกการตั้งค่า</li>
+                                    <li>AI จะจดจำในการสนทนาทั้งหมด</li>
+                                </ol>
+                            </div>
+
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-user-cog"></i>
+                                <p><strong>ควรใส่รูป:</strong> หน้าตั้งค่า Custom Instructions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="advanced-feature">
+                        <div class="feature-header">
+                            <i class="fas fa-plug"></i>
+                            <h3>Plugins & Extensions</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>เชื่อมต่อกับบริการภายนอกเพื่อขยายความสามารถ</p>
+                            
+                            <div class="plugins-grid">
+                                <div class="plugin-item">
+                                    <i class="fas fa-globe"></i>
+                                    <span>Web Search</span>
+                                </div>
+                                <div class="plugin-item">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>Calculator</span>
+                                </div>
+                                <div class="plugin-item">
+                                    <i class="fas fa-map"></i>
+                                    <span>Maps</span>
+                                </div>
+                                <div class="plugin-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Calendar</span>
+                                </div>
+                                <div class="plugin-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Analytics</span>
+                                </div>
+                                <div class="plugin-item">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>Cloud Storage</span>
+                                </div>
+                            </div>
+
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <p><strong>ควรใส่รูป:</strong> หน้าจอจัดการ Plugins</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="advanced-feature">
+                        <div class="feature-header">
+                            <i class="fas fa-microphone"></i>
+                            <h3>Voice Input</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>พูดแทนการพิมพ์ ระบบจะแปลงเสียงเป็นข้อความ</p>
+                            
+                            <div class="voice-features">
+                                <div class="voice-item">
+                                    <i class="fas fa-language"></i>
+                                    <span>รองรับภาษาไทยและอังกฤษ</span>
+                                </div>
+                                <div class="voice-item">
+                                    <i class="fas fa-volume-up"></i>
+                                    <span>ตรวจจับเสียงอัตโนมัติ</span>
+                                </div>
+                                <div class="voice-item">
+                                    <i class="fas fa-edit"></i>
+                                    <span>แก้ไขได้หลังแปลงเสียง</span>
+                                </div>
+                            </div>
+
+                            <div class="voice-guide">
+                                <h5>วิธีใช้:</h5>
+                                <div class="voice-steps">
+                                    <div class="voice-step">
+                                        <i class="fas fa-microphone"></i>
+                                        <span>คลิกไอคอนไมค์</span>
+                                    </div>
+                                    <div class="voice-step">
+                                        <i class="fas fa-volume-up"></i>
+                                        <span>พูดข้อความ</span>
+                                    </div>
+                                    <div class="voice-step">
+                                        <i class="fas fa-stop"></i>
+                                        <span>คลิกหยุด</span>
+                                    </div>
+                                    <div class="voice-step">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span>ส่งข้อความ</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="image-placeholder-guide">
+                                <i class="fas fa-waveform"></i>
+                                <p><strong>ควรใส่รูป:</strong> การใช้งาน Voice Input</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productivity Tools Section -->
+        <section id="productivity" class="content-section bg-light">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-rocket section-icon"></i>
+                    เครื่องมือเพิ่มผลผลิต
+                </h2>
+
+                <div class="productivity-features">
+                    <div class="productivity-card">
+                        <div class="card-icon">
+                            <i class="fas fa-copy"></i>
+                        </div>
+                        <h3>Templates & Shortcuts</h3>
+                        <p>บันทึกและใช้ Prompt ที่ใช้บ่อยซ้ำได้อย่างรวดเร็ว</p>
+                        
+                        <div class="template-examples">
+                            <div class="template-item">
+                                <span class="template-name">/email</span>
+                                <span class="template-desc">เขียนอีเมลธุรกิจ</span>
+                            </div>
+                            <div class="template-item">
+                                <span class="template-name">/summary</span>
+                                <span class="template-desc">สรุปเอกสาร</span>
+                            </div>
+                            <div class="template-item">
+                                <span class="template-name">/translate</span>
+                                <span class="template-desc">แปลภาษา</span>
+                            </div>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-layer-group"></i>
+                            <p><strong>ควรใส่รูป:</strong> การใช้ Templates</p>
+                        </div>
+                    </div>
+
+                    <div class="productivity-card">
+                        <div class="card-icon">
+                            <i class="fas fa-save"></i>
+                        </div>
+                        <h3>Export & Share</h3>
+                        <p>ส่งออกบทสนทนาเป็นไฟล์หรือแชร์ลิงก์ให้ผู้อื่น</p>
+                        
+                        <div class="export-options">
+                            <div class="export-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>PDF</span>
+                            </div>
+                            <div class="export-item">
+                                <i class="fas fa-file-word"></i>
+                                <span>DOCX</span>
+                            </div>
+                            <div class="export-item">
+                                <i class="fas fa-link"></i>
+                                <span>Share Link</span>
+                            </div>
+                            <div class="export-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email</span>
+                            </div>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-share-alt"></i>
+                            <p><strong>ควรใส่รูป:</strong> ตัวเลือกการแชร์และส่งออก</p>
+                        </div>
+                    </div>
+
+                    <div class="productivity-card">
+                        <div class="card-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h3>Keyboard Shortcuts</h3>
+                        <p>ใช้คีย์ลัดเพื่อเข้าถึงฟีเจอร์ต่างๆ ได้อย่างรวดเร็ว</p>
+                        
+                        <div class="shortcuts-list">
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>Enter</kbd>
+                                <span>ส่งข้อความ</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                                <span>สร้างแชทใหม่</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                                <span>ค้นหาในประวัติ</span>
+                            </div>
+                            <div class="shortcut-item">
+                                <kbd>/</kbd>
+                                <span>เปิดเมนูคำสั่ง</span>
+                            </div>
+                        </div>
+
+                        <div class="image-placeholder-guide">
+                            <i class="fas fa-hand-pointer"></i>
+                            <p><strong>ควรใส่รูป:</strong> Keyboard Shortcuts</p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips & Tricks Section -->
+        <section class="tips-tricks">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-lightbulb section-icon"></i>
+                    เคล็ดลับการใช้งาน
+                </h2>
+
+                <div class="tips-carousel">
+                    <div class="tip-card active">
+                        <div class="tip-number">1</div>
+                        <h3>ใช้คำสั่งเฉพาะ</h3>
+                        <p>พิมพ์ "/" เพื่อดูรายการคำสั่งที่ใช้ได้ เช่น /summarize, /translate, /explain</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-number">2</div>
+                        <h3>บันทึก Prompt ที่ดี</h3>
+                        <p>เมื่อได้ผลลัพธ์ที่ดี ให้บันทึก Prompt นั้นเป็น Template เพื่อใช้ซ้ำ</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-number">3</div>
+                        <h3>ใช้งานหลาย Model</h3>
+                        <p>AI แต่ละตัวมีจุดแข็งต่างกัน ลองเปลี่ยนไปมาเพื่อผลลัพธ์ที่ดีที่สุด</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-number">4</div>
+                        <h3>ระบุบริบทชัดเจน</h3>
+                        <p>ยิ่งให้รายละเอียดมาก AI จะตอบได้ตรงจุดมากขึ้น</p>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button class="prev-btn" onclick="prevTip()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="carousel-dots">
+                        <span class="dot active" onclick="currentTip(1)"></span>
+                        <span class="dot" onclick="currentTip(2)"></span>
+                        <span class="dot" onclick="currentTip(3)"></span>
+                        <span class="dot" onclick="currentTip(4)"></span>
+                    </div>
+                    <button class="next-btn" onclick="nextTip()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="settings-guide.html" class="nav-btn prev">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>
+                            <small>ก่อนหน้า</small>
+                            <strong>การตั้งค่า</strong>
+                        </span>
+                    </a>
+                    <a href="prompt-examples.html" class="nav-btn next">
+                        <span>
+                            <small>ถัดไป</small>
+                            <strong>ตัวอย่าง Prompt</strong>
+                        </span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <img src="https://www.icpladda.com/wp-content/uploads/2019/10/logo.png" alt="ICP LADDA Logo" class="footer-logo">
+                        <span>ICP LADDA</span>
+                    </div>
+                    <p>100 ปี แห่งการนำเสนอเทคโนโลยี AI ที่ล้ำสมัย</p>
+                </div>
+                <div class="footer-right">
+                    <p>&copy; 2024 ICP LADDA. สงวนลิขสิทธิ์.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Scripts (supabase-client.js loads the Supabase library itself) -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/guide-pages.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/supabase-integration.js"></script>
+</body>
+</html>
