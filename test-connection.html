@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase Connection Test - ICP LADDA</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4A5FDF;
+        }
+        
+        .success {
+            background: #f0fdf4;
+            border-left-color: #10b981;
+        }
+        
+        .error {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+        }
+        
+        .warning {
+            background: #fffbeb;
+            border-left-color: #f59e0b;
+        }
+        
+        button {
+            background: #4A5FDF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #3B4EC7;
+        }
+        
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .log {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 10px 0;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .status.pending {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Supabase Connection Test</h1>
+        <p>เครื่องมือทดสอบการเชื่อมต่อ Supabase สำหรับ ICP LADDA AI Guide</p>
+        
+        <!-- Connection Status -->
+        <div id="connection-status" class="test-section">
+            <h3>📡 การเชื่อมต่อ Supabase <span id="connection-badge" class="status pending">กำลังตรวจสอบ...</span></h3>
+            <p id="connection-details">กำลังเริ่มต้นการเชื่อมต่อ...</p>
+            <button onclick="testConnection()">ทดสอบการเชื่อมต่อ</button>
+        </div>
+        
+        <!-- Database Test -->
+        <div id="database-test" class="test-section">
+            <h3>🗄️ การทดสอบฐานข้อมูล <span id="database-badge" class="status pending">รอการทดสอบ</span></h3>
+            <p id="database-details">ทดสอบการอ่าน/เขียนข้อมูลในฐานข้อมูล</p>
+            <button onclick="testDatabase()" id="database-btn" disabled>ทดสอบฐานข้อมูล</button>
+        </div>
+        
+        <!-- Storage Test -->
+        <div id="storage-test" class="test-section">
+            <h3>📁 การทดสอบ Storage <span id="storage-badge" class="status pending">รอการทดสอบ</span></h3>
+            <p id="storage-details">ทดสอบการอัปโหลดและจัดการไฟล์</p>
+            <input type="file" id="test-file-input" accept="image/*" style="margin: 10px 0;">
+            <button onclick="testStorage()" id="storage-btn" disabled>ทดสอบ Storage</button>
+        </div>
+        
+        <!-- Analytics Test -->
+        <div id="analytics-test" class="test-section">
+            <h3>📊 การทดสอบ Analytics <span id="analytics-badge" class="status pending">รอการทดสอบ</span></h3>
+            <p id="analytics-details">ทดสอบการบันทึกสถิติการใช้งาน</p>
+            <button onclick="testAnalytics()" id="analytics-btn" disabled>ทดสอบ Analytics</button>
+        </div>
+        
+        <!-- Migration Test -->
+        <div id="migration-test" class="test-section">
+            <h3>🔄 การทดสอบ Migration <span id="migration-badge" class="status pending">รอการทดสอบ</span></h3>
+            <p id="migration-details">ทดสอบการย้ายข้อมูลจาก localStorage</p>
+            <button onclick="testMigration()" id="migration-btn" disabled>ทดสอบ Migration</button>
+        </div>
+        
+        <!-- Test Results -->
+        <div class="test-section">
+            <h3>📋 ผลการทดสอบ</h3>
+            <div id="test-log" class="log">
+                <div>🚀 เริ่มต้นการทดสอบ Supabase...</div>
+            </div>
+            <button onclick="clearLog()">ล้างผลการทดสอบ</button>
+            <button onclick="runAllTests()">ทดสอบทั้งหมด</button>
+        </div>
+    </div>
+
+    <!-- Load Supabase Scripts -->
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/supabase-integration.js"></script>
+
+    <script>
+        // Test Functions
+        let testResults = {};
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logElement = document.getElementById('test-log');
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️';
+            logElement.innerHTML += `<div>[${timestamp}] ${icon} ${message}</div>`;
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+        
+        function updateStatus(testId, status, details) {
+            const badge = document.getElementById(`${testId}-badge`);
+            const detailsEl = document.getElementById(`${testId}-details`);
+            const section = document.getElementById(`${testId}`);
+            
+            badge.textContent = status === 'success' ? 'ผ่าน' : status === 'error' ? 'ล้มเหลว' : 'กำลังทดสอบ...';
+            badge.className = `status ${status}`;
+            detailsEl.textContent = details;
+            
+            section.className = `test-section ${status}`;
+            
+            testResults[testId] = status;
+        }
+        
+        async function testConnection() {
+            updateStatus('connection', 'pending', 'กำลังทดสอบการเชื่อมต่อ...');
+            log('เริ่มทดสอบการเชื่อมต่อ Supabase...');
+            
+            try {
+                if (!window.supabaseClient) {
+                    throw new Error('Supabase client ไม่พร้อมใช้งาน');
+                }
+                
+                const health = await window.supabaseClient.healthCheck();
+                
+                if (health.success) {
+                    updateStatus('connection', 'success', 'เชื่อมต่อ Supabase สำเร็จ');
+                    log('✅ เชื่อมต่อ Supabase สำเร็จ', 'success');
+                    
+                    // Enable other tests
+                    document.getElementById('database-btn').disabled = false;
+                    document.getElementById('storage-btn').disabled = false;
+                    document.getElementById('analytics-btn').disabled = false;
+                    document.getElementById('migration-btn').disabled = false;
+                } else {
+                    throw new Error(health.error || 'การเชื่อมต่อล้มเหลว');
+                }
+            } catch (error) {
+                updateStatus('connection', 'error', `เชื่อมต่อไม่สำเร็จ: ${error.message}`);
+                log(`❌ เชื่อมต่อ Supabase ล้มเหลว: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testDatabase() {
+            updateStatus('database', 'pending', 'กำลังทดสอบฐานข้อมูล...');
+            log('เริ่มทดสอบฐานข้อมูล...');
+            
+            try {
+                // Test reading categories
+                const categoriesResult = await window.supabaseClient.client
+                    .from('prompt_categories')
+                    .select('*')
+                    .limit(1);
+                
+                if (categoriesResult.error) {
+                    throw new Error(`อ่านข้อมูลไม่สำเร็จ: ${categoriesResult.error.message}`);
+                }
+                
+                log(`✅ อ่านข้อมูล prompt_categories สำเร็จ (${categoriesResult.data.length} รายการ)`, 'success');
+                
+                // Test inserting analytics (should work with RLS)
+                const analyticsResult = await window.supabaseClient.trackEvent({
+                    event_type: 'database_test',
+                    data: { message: 'Database test from test page' }
+                });
+                
+                if (analyticsResult.success) {
+                    log('✅ บันทึกข้อมูล analytics สำเร็จ', 'success');
+                } else {
+                    log('⚠️ บันทึก analytics ไม่สำเร็จ แต่อ่านข้อมูลได้', 'warning');
+                }
+                
+                updateStatus('database', 'success', 'ฐานข้อมูลทำงานปกติ');
+                log('✅ ทดสอบฐานข้อมูลสำเร็จ', 'success');
+                
+            } catch (error) {
+                updateStatus('database', 'error', `ฐานข้อมูลมีปัญหา: ${error.message}`);
+                log(`❌ ทดสอบฐานข้อมูลล้มเหลว: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testStorage() {
+            updateStatus('storage', 'pending', 'กำลังทดสอบ Storage...');
+            log('เริ่มทดสอบ Storage...');
+            
+            try {
+                const fileInput = document.getElementById('test-file-input');
+                const file = fileInput.files[0];
+                
+                if (!file) {
+                    // Create a test image blob
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 100;
+                    canvas.height = 100;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#4A5FDF';
+                    ctx.fillRect(0, 0, 100, 100);
+                    ctx.fillStyle = 'white';
+                    ctx.font = '20px Arial';
+                    ctx.fillText('TEST', 25, 55);
+                    
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    const testFile = new File([blob], 'test-image.png', { type: 'image/png' });
+                    
+                    log('สร้างรูปทดสอบ (100x100px)', 'info');
+                    
+                    const result = await window.supabaseClient.uploadImage(testFile, {
+                        alt_text: 'Test image from connection test',
+                        description: 'Automated test upload'
+                    });
+                    
+                    if (result.success) {
+                        log(`✅ อัปโหลดรูปทดสอบสำเร็จ: ${result.data.original_name}`, 'success');
+                        log(`📁 URL: ${result.data.storage_url}`, 'info');
+                        
+                        // Test delete
+                        const deleteResult = await window.supabaseClient.deleteImage(result.data.id);
+                        if (deleteResult.success) {
+                            log('✅ ลบรูปทดสอบสำเร็จ', 'success');
+                        } else {
+                            log('⚠️ ลบรูปไม่สำเร็จ', 'warning');
+                        }
+                    } else {
+                        throw new Error(result.error);
+                    }
+                } else {
+                    log(`ใช้ไฟล์ที่เลือก: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, 'info');
+                    
+                    const result = await window.supabaseClient.uploadImage(file, {
+                        alt_text: `Test upload: ${file.name}`,
+                        description: 'Test upload from connection test page'
+                    });
+                    
+                    if (result.success) {
+                        log(`✅ อัปโหลดไฟล์สำเร็จ: ${result.data.original_name}`, 'success');
+                        log(`📁 URL: ${result.data.storage_url}`, 'info');
+                    } else {
+                        throw new Error(result.error);
+                    }
+                }
+                
+                updateStatus('storage', 'success', 'Storage ทำงานปกติ');
+                log('✅ ทดสอบ Storage สำเร็จ', 'success');
+                
+            } catch (error) {
+                updateStatus('storage', 'error', `Storage มีปัญหา: ${error.message}`);
+                log(`❌ ทดสอบ Storage ล้มเหลว: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testAnalytics() {
+            updateStatus('analytics', 'pending', 'กำลังทดสอบ Analytics...');
+            log('เริ่มทดสอบ Analytics...');
+            
+            try {
+                const events = [
+                    { event_type: 'test_page_view', data: { page: 'connection-test' } },
+                    { event_type: 'test_click', element_id: 'analytics-test-btn', data: { test: true } },
+                    { event_type: 'test_custom_event', data: { timestamp: new Date().toISOString() } }
+                ];
+                
+                for (const event of events) {
+                    const result = await window.supabaseClient.trackEvent(event);
+                    if (result.success) {
+                        log(`✅ บันทึก event: ${event.event_type}`, 'success');
+                    } else {
+                        throw new Error(`บันทึก ${event.event_type} ไม่สำเร็จ`);
+                    }
+                }
+                
+                updateStatus('analytics', 'success', 'Analytics ทำงานปกติ');
+                log('✅ ทดสอบ Analytics สำเร็จ', 'success');
+                
+            } catch (error) {
+                updateStatus('analytics', 'error', `Analytics มีปัญหา: ${error.message}`);
+                log(`❌ ทดสอบ Analytics ล้มเหลว: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testMigration() {
+            updateStatus('migration', 'pending', 'กำลังทดสอบ Migration...');
+            log('เริ่มทดสอบ Migration...');
+            
+            try {
+                // Create test localStorage data
+                const testPrompts = [{
+                    title: 'Test Prompt',
+                    role: 'Test Role',
+                    task: 'Test Task',
+                    context: 'Test Context',
+                    category: 'test'
+                }];
+                
+                const testSettings = {
+                    theme: 'dark',
+                    fontSize: 16,
+                    language: 'th'
+                };
+                
+                localStorage.setItem('savedPrompts', JSON.stringify(testPrompts));
+                localStorage.setItem('preferred-theme', testSettings.theme);
+                localStorage.setItem('font-size', testSettings.fontSize.toString());
+                
+                log('สร้างข้อมูลทดสอบใน localStorage', 'info');
+                
+                // Test migration
+                if (window.supabaseIntegration) {
+                    await window.supabaseIntegration.migratePrompts();
+                    await window.supabaseIntegration.migrateUserSettings();
+                    
+                    log('✅ ทดสอบ migration prompts และ settings สำเร็จ', 'success');
+                } else {
+                    throw new Error('supabaseIntegration ไม่พร้อมใช้งาน');
+                }
+                
+                updateStatus('migration', 'success', 'Migration ทำงานปกติ');
+                log('✅ ทดสอบ Migration สำเร็จ', 'success');
+                
+            } catch (error) {
+                updateStatus('migration', 'error', `Migration มีปัญหา: ${error.message}`);
+                log(`❌ ทดสอบ Migration ล้มเหลว: ${error.message}`, 'error');
+            }
+        }
+        
+        async function runAllTests() {
+            log('🚀 เริ่มทดสอบทั้งหมด...', 'info');
+            
+            await testConnection();
+            
+            if (testResults.connection === 'success') {
+                await testDatabase();
+                await testStorage();
+                await testAnalytics();
+                await testMigration();
+                
+                const passed = Object.values(testResults).filter(r => r === 'success').length;
+                const total = Object.keys(testResults).length;
+                
+                log(`🏆 ทดสอบเสร็จสิ้น: ผ่าน ${passed}/${total} การทดสอบ`, 
+                     passed === total ? 'success' : 'warning');
+            } else {
+                log('❌ ไม่สามารถทดสอบต่อได้เนื่องจากการเชื่อมต่อล้มเหลว', 'error');
+            }
+        }
+        
+        function clearLog() {
+            document.getElementById('test-log').innerHTML = '<div>📝 ล้างผลการทดสอบแล้ว</div>';
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            log('📋 พร้อมทดสอบ Supabase connection', 'info');
+            log('💡 กดปุ่ม "ทดสอบการเชื่อมต่อ" เพื่อเริ่มต้น', 'info');
+            
+            // Auto-test connection after a delay
+            setTimeout(testConnection, 2000);
+        });
+    </script>
+</body>
+</html>
